@@ -7,7 +7,15 @@ local ts = game:GetService("TweenService")
 -- ----------------------------------------------------------- //
 local rs = game:GetService("RunService")
 -- ----------------------------------------------------------- //
-local lp = game:GetService("Players").LocalPlayer
+local plrs = game:GetService("Players")
+-- ----------------------------------------------------------- //
+local lp = plrs.LocalPlayer
+-- ----------------------------------------------------------- //
+local hs = game:GetService("HttpService")
+-- ----------------------------------------------------------- //
+local spaceimg = "https://raw.githubusercontent.com/holymolyaaa/Scarce-UI-lib/refs/heads/main/Themes/space%20black.jpg"
+-- ----------------------------------------------------------- //
+local inoimg = "https://raw.githubusercontent.com/holymolyaaa/Scarce-UI-lib/refs/heads/main/Themes/Inoitoh.png"
 -- ----------------------------------------------------------- //
 local function geticon()
     local name = "ScarceIcon.png"
@@ -63,6 +71,24 @@ function Scarce:CreateWindow(opts)
     stroke.Color = Color3.fromRGB(55, 55, 55)
     stroke.Thickness = 1
     stroke.Parent = main
+    -- ----------------------------------------------------------- //
+    local bgimg = Instance.new("ImageLabel")
+    bgimg.Name = "bgimg"
+    bgimg.Size = UDim2.fromScale(1, 1)
+    bgimg.BackgroundTransparency = 1
+    bgimg.Image = ""
+    bgimg.ImageTransparency = 1
+    bgimg.ScaleType = Enum.ScaleType.Crop
+    bgimg.ZIndex = 1
+    bgimg.Parent = main
+    -- ----------------------------------------------------------- //
+    local bgimgc = Instance.new("UICorner")
+    bgimgc.CornerRadius = UDim.new(0, 8)
+    bgimgc.Parent = bgimg
+    -- ----------------------------------------------------------- //
+    local bggrad = Instance.new("UIGradient")
+    bggrad.Enabled = false
+    bggrad.Parent = main
 
     local top = Instance.new("Frame")
     top.Name = "top"
@@ -95,11 +121,13 @@ function Scarce:CreateWindow(opts)
     -- ----------------------------------------------------------- //
     local tg = Instance.new("UIGradient")
     tg.Color = ColorSequence.new({
-        ColorSequenceKeypoint.new(0, Color3.fromRGB(210, 210, 210)),
-        ColorSequenceKeypoint.new(0.42, Color3.fromRGB(210, 210, 210)),
-        ColorSequenceKeypoint.new(0.5, Color3.fromRGB(255, 255, 255)),
-        ColorSequenceKeypoint.new(0.58, Color3.fromRGB(210, 210, 210)),
-        ColorSequenceKeypoint.new(1, Color3.fromRGB(210, 210, 210)),
+        ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)),
+        ColorSequenceKeypoint.new(0.35, Color3.fromRGB(255, 255, 255)),
+        ColorSequenceKeypoint.new(0.45, Color3.fromRGB(120, 120, 120)),
+        ColorSequenceKeypoint.new(0.5, Color3.fromRGB(60, 60, 60)),
+        ColorSequenceKeypoint.new(0.55, Color3.fromRGB(120, 120, 120)),
+        ColorSequenceKeypoint.new(0.65, Color3.fromRGB(255, 255, 255)),
+        ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 255, 255)),
     })
     tg.Offset = Vector2.new(-1, 0)
     tg.Parent = timg
@@ -107,12 +135,12 @@ function Scarce:CreateWindow(opts)
     task.spawn(function()
         while sg.Parent do
             tg.Offset = Vector2.new(-1, 0)
-            local tw = ts:Create(tg, TweenInfo.new(0.8, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut), {
+            local tw = ts:Create(tg, TweenInfo.new(1.2, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut), {
                 Offset = Vector2.new(1, 0),
             })
             tw:Play()
             tw.Completed:Wait()
-            task.wait(5)
+            task.wait(3)
         end
     end)
 
@@ -136,6 +164,28 @@ function Scarce:CreateWindow(opts)
     seclist.SortOrder = Enum.SortOrder.LayoutOrder
     seclist.Padding = UDim.new(0, 8)
     seclist.Parent = sec
+    -- ----------------------------------------------------------- //
+    if opts.Icon and opts.Icon ~= "" then
+        local icwrap = Instance.new("Frame")
+        icwrap.Name = "icon"
+        icwrap.LayoutOrder = 0
+        icwrap.Size = UDim2.new(1, 0, 0, 36)
+        icwrap.BackgroundTransparency = 1
+        icwrap.ZIndex = 12
+        icwrap.Parent = sec
+        -- ----------------------------------------------------------- //
+        local ic = Instance.new("ImageLabel")
+        ic.Name = "img"
+        ic.AnchorPoint = Vector2.new(0.5, 0.5)
+        ic.Position = UDim2.fromScale(0.5, 0.5)
+        ic.Size = UDim2.fromOffset(24, 24)
+        ic.BackgroundTransparency = 1
+        ic.Image = opts.Icon
+        ic.ScaleType = Enum.ScaleType.Fit
+        ic.ImageColor3 = Color3.fromRGB(220, 220, 220)
+        ic.ZIndex = 12
+        ic.Parent = icwrap
+    end
 
     local sec2 = Instance.new("Frame")
     sec2.Name = "sec2"
@@ -148,6 +198,184 @@ function Scarce:CreateWindow(opts)
     local sec2c = Instance.new("UICorner")
     sec2c.CornerRadius = UDim.new(0, 6)
     sec2c.Parent = sec2
+    -- ----------------------------------------------------------- //
+    local ibtns = {}
+    local win
+    local applytheme
+    -- ----------------------------------------------------------- //
+    local function setcontenttrans(on)
+        for _, d in ipairs(sec2:GetDescendants()) do
+            if d:IsA("TextButton") or d:IsA("Frame") or d:IsA("TextBox") or d:IsA("ScrollingFrame") then
+                if d.Name ~= "bar" and d.Name ~= "knob" and d.Name ~= "dot" then
+                    if on then
+                        if d.BackgroundTransparency < 1 then
+                            d.BackgroundTransparency = 0.35
+                        end
+                    else
+                        if d:IsA("TextButton") or d:IsA("TextBox") then
+                            d.BackgroundTransparency = 0
+                        elseif d:IsA("ScrollingFrame") then
+                            d.BackgroundTransparency = 1
+                        elseif d:IsA("Frame") then
+                            if d.BackgroundTransparency < 1 then
+                                d.BackgroundTransparency = 0
+                            end
+                        end
+                    end
+                end
+            end
+        end
+        for _, d in ipairs(sec:GetDescendants()) do
+            if d:IsA("TextButton") then
+                d.BackgroundTransparency = on and 0.35 or 0
+            end
+        end
+    end
+    -- ----------------------------------------------------------- //
+    local function resettheme()
+        bgimg.Image = ""
+        bgimg.ImageTransparency = 1
+        bggrad.Enabled = false
+        main.BackgroundColor3 = Color3.fromRGB(22, 22, 22)
+        main.BackgroundTransparency = 0
+        top.BackgroundColor3 = Color3.fromRGB(26, 26, 26)
+        top.BackgroundTransparency = 0
+        sec.BackgroundColor3 = Color3.fromRGB(24, 24, 24)
+        sec.BackgroundTransparency = 0
+        sec2.BackgroundColor3 = Color3.fromRGB(24, 24, 24)
+        sec2.BackgroundTransparency = 0
+        stroke.Color = Color3.fromRGB(55, 55, 55)
+        timg.ImageTransparency = 0
+        for _, b in ipairs(ibtns) do
+            b.ImageTransparency = 0
+        end
+        setcontenttrans(false)
+    end
+    -- ----------------------------------------------------------- //
+    local function getasset(path)
+        local p = tostring(path or "")
+        if p == "" then return "" end
+        if string.find(p, "rbxassetid://") or string.find(p, "http") then
+            return p
+        end
+        local ok, a = pcall(function() return getcustomasset(p) end)
+        if ok and a and a ~= "" then return a end
+        local base = string.match(p, "([^\\/]+)$") or p
+        if base ~= p then
+            local okb, ab = pcall(function() return getcustomasset(base) end)
+            if okb and ab and ab ~= "" then return ab end
+        end
+        local ok2, data = pcall(function() return readfile(p) end)
+        if ok2 and type(data) == "string" and #data > 0 then
+            local name = "scarce_custom_" .. tostring(math.floor(os.clock() * 1000)) .. ".img"
+            local ok3 = pcall(function() writefile(name, data) end)
+            if ok3 then
+                local ok4, a2 = pcall(function() return getcustomasset(name) end)
+                if ok4 and a2 then return a2 end
+            end
+        end
+        local ok5, data2 = pcall(function() return readfile(base) end)
+        if ok5 and type(data2) == "string" and #data2 > 0 then
+            local name2 = "scarce_custom_" .. tostring(math.floor(os.clock() * 1000)) .. ".img"
+            local ok6 = pcall(function() writefile(name2, data2) end)
+            if ok6 then
+                local ok7, a3 = pcall(function() return getcustomasset(name2) end)
+                if ok7 and a3 then return a3 end
+            end
+        end
+        if base == "space black.jpg" and not isfile("space black.jpg") then
+            local req = request or http_request or (syn and syn.request)
+            if req then
+                local okr, res = pcall(req, { Url = spaceimg, Method = "GET" })
+                if okr and res and res.Body then
+                    pcall(writefile, "space black.jpg", res.Body)
+                    local ok8, a4 = pcall(function() return getcustomasset("space black.jpg") end)
+                    if ok8 and a4 and a4 ~= "" then return a4 end
+                end
+            end
+        end
+        if base == "Inoitoh.png" and not isfile("Inoitoh.png") then
+            local req = request or http_request or (syn and syn.request)
+            if req then
+                local okr, res = pcall(req, { Url = inoimg, Method = "GET" })
+                if okr and res and res.Body then
+                    pcall(writefile, "Inoitoh.png", res.Body)
+                    local ok8, a4 = pcall(function() return getcustomasset("Inoitoh.png") end)
+                    if ok8 and a4 and a4 ~= "" then return a4 end
+                end
+            end
+        end
+        return ""
+    end
+    -- ----------------------------------------------------------- //
+    applytheme = function(kind, val)
+        if kind == "default" then
+            resettheme()
+        elseif kind == "space" then
+            resettheme()
+            local asset = getasset("space black.jpg")
+            bgimg.Image = asset
+            bgimg.ImageTransparency = 0
+            main.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
+            main.BackgroundTransparency = 0.25
+            top.BackgroundColor3 = Color3.fromRGB(12, 12, 12)
+            top.BackgroundTransparency = 0.35
+            sec.BackgroundColor3 = Color3.fromRGB(12, 12, 12)
+            sec.BackgroundTransparency = 0.35
+            sec2.BackgroundColor3 = Color3.fromRGB(12, 12, 12)
+            sec2.BackgroundTransparency = 0.35
+            stroke.Color = Color3.fromRGB(90, 90, 90)
+            timg.ImageTransparency = 0
+            for _, b in ipairs(ibtns) do
+                b.ImageTransparency = 0
+            end
+            setcontenttrans(true)
+        elseif kind == "ino" then
+            resettheme()
+            local asset = getasset("Inoitoh.png")
+            bgimg.Image = asset
+            bgimg.ImageTransparency = 0
+            main.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
+            main.BackgroundTransparency = 0.25
+            top.BackgroundColor3 = Color3.fromRGB(12, 12, 12)
+            top.BackgroundTransparency = 0.35
+            sec.BackgroundColor3 = Color3.fromRGB(12, 12, 12)
+            sec.BackgroundTransparency = 0.35
+            sec2.BackgroundColor3 = Color3.fromRGB(12, 12, 12)
+            sec2.BackgroundTransparency = 0.35
+            stroke.Color = Color3.fromRGB(90, 90, 90)
+            timg.ImageTransparency = 0
+            for _, b in ipairs(ibtns) do
+                b.ImageTransparency = 0
+            end
+            setcontenttrans(true)
+        elseif kind == "custom" then
+            local asset = getasset(val)
+            if asset == "" then
+                if win and win.Notify then
+                    win:Notify({ Title = "Scarce", Text = "could not load image", Duration = 3 })
+                end
+                return
+            end
+            resettheme()
+            bgimg.Image = asset
+            bgimg.ImageTransparency = 0
+            main.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
+            main.BackgroundTransparency = 0.25
+            top.BackgroundColor3 = Color3.fromRGB(12, 12, 12)
+            top.BackgroundTransparency = 0.35
+            sec.BackgroundColor3 = Color3.fromRGB(12, 12, 12)
+            sec.BackgroundTransparency = 0.35
+            sec2.BackgroundColor3 = Color3.fromRGB(12, 12, 12)
+            sec2.BackgroundTransparency = 0.35
+            stroke.Color = Color3.fromRGB(90, 90, 90)
+            timg.ImageTransparency = 0
+            for _, b in ipairs(ibtns) do
+                b.ImageTransparency = 0
+            end
+            setcontenttrans(true)
+        end
+    end
 
     local mini = Instance.new("TextButton")
     mini.Name = "mini"
@@ -171,8 +399,487 @@ function Scarce:CreateWindow(opts)
     minis.Color = Color3.fromRGB(55, 55, 55)
     minis.Thickness = 1
     minis.Parent = mini
+    -- ----------------------------------------------------------- //
+    local setp = Instance.new("CanvasGroup")
+    setp.Name = "setp"
+    setp.AnchorPoint = Vector2.new(0.5, 0)
+    setp.Size = UDim2.fromOffset(700, 170)
+    setp.BackgroundColor3 = Color3.fromRGB(22, 22, 22)
+    setp.BorderSizePixel = 0
+    setp.Visible = false
+    setp.GroupTransparency = 1
+    setp.ZIndex = 20
+    setp.Parent = sg
+    -- ----------------------------------------------------------- //
+    local setpc = Instance.new("UICorner")
+    setpc.CornerRadius = UDim.new(0, 8)
+    setpc.Parent = setp
+    -- ----------------------------------------------------------- //
+    local setps = Instance.new("UIStroke")
+    setps.Color = Color3.fromRGB(55, 55, 55)
+    setps.Thickness = 1
+    setps.Parent = setp
+    -- ----------------------------------------------------------- //
+    local setin = Instance.new("Frame")
+    setin.Name = "in"
+    setin.Position = UDim2.fromOffset(12, 12)
+    setin.Size = UDim2.new(1, -24, 1, -24)
+    setin.BackgroundColor3 = Color3.fromRGB(24, 24, 24)
+    setin.BorderSizePixel = 0
+    setin.ZIndex = 21
+    setin.Parent = setp
+    -- ----------------------------------------------------------- //
+    local setinc = Instance.new("UICorner")
+    setinc.CornerRadius = UDim.new(0, 6)
+    setinc.Parent = setin
+    -- ----------------------------------------------------------- //
+    local setrz = Instance.new("TextButton")
+    setrz.Name = "rz"
+    setrz.AnchorPoint = Vector2.new(1, 1)
+    setrz.Position = UDim2.new(1, -10, 1, -8)
+    setrz.Size = UDim2.fromOffset(46, 8)
+    setrz.BackgroundColor3 = Color3.fromRGB(55, 55, 55)
+    setrz.BorderSizePixel = 0
+    setrz.Text = ""
+    setrz.AutoButtonColor = false
+    setrz.ZIndex = 24
+    setrz.Parent = setp
+    -- ----------------------------------------------------------- //
+    local setrzc = Instance.new("UICorner")
+    setrzc.CornerRadius = UDim.new(1, 0)
+    setrzc.Parent = setrz
+    -- ----------------------------------------------------------- //
+    local rzdrag = false
+    local rzstarty = 0
+    local rzstarth = 0
+    -- ----------------------------------------------------------- //
+    setrz.MouseEnter:Connect(function()
+        ts:Create(setrz, TweenInfo.new(0.18, Enum.EasingStyle.Sine, Enum.EasingDirection.Out), { BackgroundColor3 = Color3.fromRGB(90, 90, 90) }):Play()
+    end)
+    -- ----------------------------------------------------------- //
+    setrz.MouseLeave:Connect(function()
+        if not rzdrag then
+            ts:Create(setrz, TweenInfo.new(0.18, Enum.EasingStyle.Sine, Enum.EasingDirection.Out), { BackgroundColor3 = Color3.fromRGB(55, 55, 55) }):Play()
+        end
+    end)
+    -- ----------------------------------------------------------- //
+    setrz.InputBegan:Connect(function(i)
+        if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then
+            rzdrag = true
+            rzstarty = i.Position.Y
+            rzstarth = setp.Size.Y.Offset
+        end
+    end)
+    -- ----------------------------------------------------------- //
+    setrz.InputEnded:Connect(function(i)
+        if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then
+            rzdrag = false
+            ts:Create(setrz, TweenInfo.new(0.18, Enum.EasingStyle.Sine, Enum.EasingDirection.Out), { BackgroundColor3 = Color3.fromRGB(55, 55, 55) }):Play()
+        end
+    end)
+    -- ----------------------------------------------------------- //
+    uis.InputChanged:Connect(function(i)
+        if rzdrag and (i.UserInputType == Enum.UserInputType.MouseMovement or i.UserInputType == Enum.UserInputType.Touch) then
+            local dy = i.Position.Y - rzstarty
+            local nh = math.clamp(rzstarth + dy, 140, 320)
+            setp.Size = UDim2.fromOffset(setp.Size.X.Offset, nh)
+        end
+    end)
+    -- ----------------------------------------------------------- //
+    local reqp = Instance.new("CanvasGroup")
+    reqp.Name = "reqp"
+    reqp.AnchorPoint = Vector2.new(0.5, 1)
+    reqp.Size = UDim2.fromOffset(700, 160)
+    reqp.BackgroundColor3 = Color3.fromRGB(22, 22, 22)
+    reqp.BorderSizePixel = 0
+    reqp.Visible = false
+    reqp.GroupTransparency = 1
+    reqp.ZIndex = 20
+    reqp.Parent = sg
+    -- ----------------------------------------------------------- //
+    local reqpc = Instance.new("UICorner")
+    reqpc.CornerRadius = UDim.new(0, 8)
+    reqpc.Parent = reqp
+    -- ----------------------------------------------------------- //
+    local reqps = Instance.new("UIStroke")
+    reqps.Color = Color3.fromRGB(55, 55, 55)
+    reqps.Thickness = 1
+    reqps.Parent = reqp
+    -- ----------------------------------------------------------- //
+    local reqin = Instance.new("Frame")
+    reqin.Name = "in"
+    reqin.Position = UDim2.fromOffset(12, 12)
+    reqin.Size = UDim2.new(1, -24, 1, -24)
+    reqin.BackgroundColor3 = Color3.fromRGB(24, 24, 24)
+    reqin.BorderSizePixel = 0
+    reqin.ZIndex = 21
+    reqin.Parent = reqp
+    -- ----------------------------------------------------------- //
+    local reqinc = Instance.new("UICorner")
+    reqinc.CornerRadius = UDim.new(0, 6)
+    reqinc.Parent = reqin
+    -- ----------------------------------------------------------- //
+    local reqtxt = Instance.new("TextLabel")
+    reqtxt.Name = "txt"
+    reqtxt.Position = UDim2.fromOffset(12, 10)
+    reqtxt.Size = UDim2.new(1, -24, 0, 28)
+    reqtxt.BackgroundTransparency = 1
+    reqtxt.Text = "Feel free to send suggestions, and I might think about updating the UI later based from your suggestion."
+    reqtxt.TextColor3 = Color3.fromRGB(200, 200, 200)
+    reqtxt.TextTransparency = 0.35
+    reqtxt.TextSize = 12
+    reqtxt.Font = Enum.Font.Gotham
+    reqtxt.TextXAlignment = Enum.TextXAlignment.Left
+    reqtxt.TextYAlignment = Enum.TextYAlignment.Top
+    reqtxt.TextWrapped = true
+    reqtxt.ZIndex = 22
+    reqtxt.Parent = reqin
+    -- ----------------------------------------------------------- //
+    local reqbox = Instance.new("TextBox")
+    reqbox.Name = "box"
+    reqbox.Position = UDim2.fromOffset(12, 44)
+    reqbox.Size = UDim2.new(1, -24, 0, 44)
+    reqbox.BackgroundColor3 = Color3.fromRGB(32, 32, 32)
+    reqbox.BorderSizePixel = 0
+    reqbox.Text = ""
+    reqbox.PlaceholderText = "type your suggestion..."
+    reqbox.TextColor3 = Color3.fromRGB(230, 230, 230)
+    reqbox.PlaceholderColor3 = Color3.fromRGB(130, 130, 130)
+    reqbox.TextSize = 13
+    reqbox.Font = Enum.Font.Gotham
+    reqbox.ClearTextOnFocus = false
+    reqbox.TextXAlignment = Enum.TextXAlignment.Left
+    reqbox.TextYAlignment = Enum.TextYAlignment.Top
+    reqbox.TextWrapped = true
+    reqbox.MultiLine = true
+    reqbox.ZIndex = 22
+    reqbox.Parent = reqin
+    -- ----------------------------------------------------------- //
+    local reqboxc = Instance.new("UICorner")
+    reqboxc.CornerRadius = UDim.new(0, 6)
+    reqboxc.Parent = reqbox
+    -- ----------------------------------------------------------- //
+    local reqboxp = Instance.new("UIPadding")
+    reqboxp.PaddingLeft = UDim.new(0, 10)
+    reqboxp.PaddingRight = UDim.new(0, 10)
+    reqboxp.PaddingTop = UDim.new(0, 8)
+    reqboxp.Parent = reqbox
+    -- ----------------------------------------------------------- //
+    local reqboxs = Instance.new("UIStroke")
+    reqboxs.Color = Color3.fromRGB(60, 60, 60)
+    reqboxs.Thickness = 1
+    reqboxs.Parent = reqbox
+    -- ----------------------------------------------------------- //
+    local reqsend = Instance.new("TextButton")
+    reqsend.Name = "send"
+    reqsend.AnchorPoint = Vector2.new(1, 1)
+    reqsend.Position = UDim2.new(1, -12, 1, -10)
+    reqsend.Size = UDim2.fromOffset(84, 30)
+    reqsend.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+    reqsend.BorderSizePixel = 0
+    reqsend.Text = "Send"
+    reqsend.TextColor3 = Color3.fromRGB(235, 235, 235)
+    reqsend.TextSize = 13
+    reqsend.Font = Enum.Font.Gotham
+    reqsend.AutoButtonColor = false
+    reqsend.ZIndex = 22
+    reqsend.Parent = reqin
+    -- ----------------------------------------------------------- //
+    local reqsendc = Instance.new("UICorner")
+    reqsendc.CornerRadius = UDim.new(0, 6)
+    reqsendc.Parent = reqsend
+    -- ----------------------------------------------------------- //
+    local reqsends = Instance.new("UIStroke")
+    reqsends.Color = Color3.fromRGB(65, 65, 65)
+    reqsends.Thickness = 1
+    reqsends.Parent = reqsend
+    -- ----------------------------------------------------------- //
+    reqsend.MouseEnter:Connect(function()
+        ts:Create(reqsend, TweenInfo.new(0.15, Enum.EasingStyle.Sine, Enum.EasingDirection.Out), { BackgroundColor3 = Color3.fromRGB(52, 52, 52) }):Play()
+    end)
+    -- ----------------------------------------------------------- //
+    reqsend.MouseLeave:Connect(function()
+        ts:Create(reqsend, TweenInfo.new(0.15, Enum.EasingStyle.Sine, Enum.EasingDirection.Out), { BackgroundColor3 = Color3.fromRGB(40, 40, 40) }):Play()
+    end)
+    -- ----------------------------------------------------------- //
+    local reqopen = false
+    -- ----------------------------------------------------------- //
+    local function syncreq()
+        local ap = main.AbsolutePosition
+        local asz = main.AbsoluteSize
+        local ss = reqp.Size
+        reqp.Position = UDim2.fromOffset(ap.X + (asz.X / 2), ap.Y - 8)
+        reqp.Size = UDim2.fromOffset(asz.X, ss.Y.Offset)
+    end
+    -- ----------------------------------------------------------- //
+    local function closereq()
+        if not reqopen then return end
+        reqopen = false
+        local ti = TweenInfo.new(0.2, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
+        ts:Create(reqp, ti, { GroupTransparency = 1 }):Play()
+        ts:Create(reqps, ti, { Transparency = 1 }):Play()
+        task.delay(0.2, function()
+            if not reqopen then
+                reqp.Visible = false
+            end
+        end)
+    end
+    -- ----------------------------------------------------------- //
+    local function openreq()
+        if reqopen then return end
+        reqopen = true
+        syncreq()
+        reqp.GroupTransparency = 1
+        reqps.Transparency = 1
+        reqp.Visible = true
+        local ti = TweenInfo.new(0.2, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
+        ts:Create(reqp, ti, { GroupTransparency = 0 }):Play()
+        ts:Create(reqps, ti, { Transparency = 0 }):Play()
+    end
+    -- ----------------------------------------------------------- //
+    local function togglereq()
+        if reqopen then closereq() else openreq() end
+    end
+    -- ----------------------------------------------------------- //
+    main:GetPropertyChangedSignal("Position"):Connect(syncreq)
+    main:GetPropertyChangedSignal("Size"):Connect(syncreq)
+    main:GetPropertyChangedSignal("AbsolutePosition"):Connect(syncreq)
+    main:GetPropertyChangedSignal("AbsoluteSize"):Connect(syncreq)
+    -- ----------------------------------------------------------- //
+    local function getreqfn()
+        if syn and syn.request then return syn.request end
+        if http and http.request then return http.request end
+        if http_request then return http_request end
+        if request then return request end
+        if fluxus and fluxus.request then return fluxus.request end
+        return nil
+    end
+    -- ----------------------------------------------------------- //
+    reqsend.MouseButton1Click:Connect(function()
+        local msg = tostring(reqbox.Text or "")
+        if msg == "" then return end
+        local fn = getreqfn()
+        if not fn then
+            if win and win.Notify then
+                win:Notify({ Title = "Scarce", Text = "no request function", Duration = 3 })
+            end
+            return
+        end
+        local lp = plrs.LocalPlayer
+        local uname = lp and lp.Name or "unknown"
+        local dname = lp and lp.DisplayName or uname
+        local uid = lp and lp.UserId or 0
+        local head = ""
+        pcall(function()
+            head = plrs:GetUserThumbnailAsync(uid, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size150x150)
+        end)
+        if string.find(head, "rbxthumb://") then
+            head = "https://www.roblox.com/headshot-thumbnail/image?userId=" .. tostring(uid) .. "&width=150&height=150&format=png"
+        end
+        local embed = {
+            title = "Scarce Suggestion",
+            description = msg,
+            color = 10197915,
+            fields = {
+                { name = "Username", value = uname, inline = true },
+                { name = "Display", value = dname, inline = true },
+            },
+            footer = { text = "Scarce UI" },
+        }
+        if head ~= "" then
+            embed.thumbnail = { url = head }
+        end
+        local body = hs:JSONEncode({ embeds = { embed } })
+        local ok, res = pcall(function()
+            return fn({
+                Url = "https://discord.com/api/webhooks/1576356247911923823/RYqYhyaeTLdtXK6IqrfBW_EdtRht7wwD76UKYBaSNiLl42JBEW6KCxgftlDkrI_8-GFY",
+                Method = "POST",
+                Headers = { ["Content-Type"] = "application/json" },
+                Body = body,
+            })
+        end)
+        if ok then
+            reqbox.Text = ""
+            if win and win.Notify then
+                win:Notify({ Title = "Scarce", Text = "sent", Duration = 3 })
+            end
+        else
+            if win and win.Notify then
+                win:Notify({ Title = "Scarce", Text = "failed to send", Duration = 3 })
+            end
+        end
+    end)
+    -- ----------------------------------------------------------- //
+    local stitle = Instance.new("TextLabel")
+    stitle.Name = "s"
+    stitle.Position = UDim2.fromOffset(14, 10)
+    stitle.Size = UDim2.fromOffset(24, 24)
+    stitle.BackgroundTransparency = 1
+    stitle.Text = "S"
+    stitle.TextColor3 = Color3.fromRGB(235, 235, 235)
+    stitle.TextSize = 20
+    stitle.Font = Enum.Font.GothamBold
+    stitle.TextXAlignment = Enum.TextXAlignment.Left
+    stitle.ZIndex = 22
+    stitle.Parent = setin
+    -- ----------------------------------------------------------- //
+    local srow = Instance.new("Frame")
+    srow.Name = "row"
+    srow.Position = UDim2.fromOffset(14, 44)
+    srow.Size = UDim2.new(1, -28, 0, 40)
+    srow.BackgroundTransparency = 1
+    srow.ZIndex = 22
+    srow.Parent = setin
+    -- ----------------------------------------------------------- //
+    local srl = Instance.new("UIListLayout")
+    srl.FillDirection = Enum.FillDirection.Horizontal
+    srl.SortOrder = Enum.SortOrder.LayoutOrder
+    srl.Padding = UDim.new(0, 10)
+    srl.Parent = srow
+    -- ----------------------------------------------------------- //
+    local cbox = Instance.new("TextBox")
+    cbox.Name = "custom"
+    cbox.Position = UDim2.fromOffset(14, 96)
+    cbox.Size = UDim2.new(1, -28, 0, 34)
+    cbox.BackgroundColor3 = Color3.fromRGB(32, 32, 32)
+    cbox.BorderSizePixel = 0
+    cbox.Text = ""
+    cbox.PlaceholderText = "paste image path or asset id..."
+    cbox.TextColor3 = Color3.fromRGB(230, 230, 230)
+    cbox.PlaceholderColor3 = Color3.fromRGB(130, 130, 130)
+    cbox.TextSize = 13
+    cbox.Font = Enum.Font.Gotham
+    cbox.ClearTextOnFocus = false
+    cbox.TextXAlignment = Enum.TextXAlignment.Left
+    cbox.Visible = false
+    cbox.ZIndex = 22
+    cbox.Parent = setin
+    -- ----------------------------------------------------------- //
+    local cboxc = Instance.new("UICorner")
+    cboxc.CornerRadius = UDim.new(0, 6)
+    cboxc.Parent = cbox
+    -- ----------------------------------------------------------- //
+    local cboxp = Instance.new("UIPadding")
+    cboxp.PaddingLeft = UDim.new(0, 10)
+    cboxp.PaddingRight = UDim.new(0, 10)
+    cboxp.Parent = cbox
+    -- ----------------------------------------------------------- //
+    local cboxs = Instance.new("UIStroke")
+    cboxs.Color = Color3.fromRGB(60, 60, 60)
+    cboxs.Thickness = 1
+    cboxs.Parent = cbox
+    -- ----------------------------------------------------------- //
+    local setopen = false
+    -- ----------------------------------------------------------- //
+    local function mksetbtn(name, order)
+        local b = Instance.new("TextButton")
+        b.Name = name
+        b.LayoutOrder = order
+        b.Size = UDim2.fromOffset(120, 38)
+        b.BackgroundColor3 = Color3.fromRGB(32, 32, 32)
+        b.BorderSizePixel = 0
+        b.Text = name
+        b.TextColor3 = Color3.fromRGB(225, 225, 225)
+        b.TextSize = 14
+        b.Font = Enum.Font.Gotham
+        b.AutoButtonColor = false
+        b.ZIndex = 23
+        b.Parent = srow
+        local bc = Instance.new("UICorner")
+        bc.CornerRadius = UDim.new(0, 6)
+        bc.Parent = b
+        local bs = Instance.new("UIStroke")
+        bs.Color = Color3.fromRGB(60, 60, 60)
+        bs.Thickness = 1
+        bs.Parent = b
+        b.MouseEnter:Connect(function()
+            ts:Create(b, TweenInfo.new(0.15, Enum.EasingStyle.Sine, Enum.EasingDirection.Out), { BackgroundColor3 = Color3.fromRGB(42, 42, 42) }):Play()
+        end)
+        b.MouseLeave:Connect(function()
+            ts:Create(b, TweenInfo.new(0.15, Enum.EasingStyle.Sine, Enum.EasingDirection.Out), { BackgroundColor3 = Color3.fromRGB(32, 32, 32) }):Play()
+        end)
+        return b
+    end
+    -- ----------------------------------------------------------- //
+    local defb = mksetbtn("Default", 1)
+    local spaceb = mksetbtn("Space", 2)
+    local inob = mksetbtn("Ino", 3)
+    local customb = mksetbtn("Custom", 4)
+    -- ----------------------------------------------------------- //
+    defb.MouseButton1Click:Connect(function()
+        cbox.Visible = false
+        if applytheme then applytheme("default") end
+    end)
+    -- ----------------------------------------------------------- //
+    spaceb.MouseButton1Click:Connect(function()
+        cbox.Visible = false
+        if applytheme then applytheme("space") end
+    end)
+    -- ----------------------------------------------------------- //
+    inob.MouseButton1Click:Connect(function()
+        cbox.Visible = false
+        if applytheme then applytheme("ino") end
+    end)
+    -- ----------------------------------------------------------- //
+    customb.MouseButton1Click:Connect(function()
+        cbox.Visible = not cbox.Visible
+    end)
+    -- ----------------------------------------------------------- //
+    cbox.FocusLost:Connect(function(enter)
+        if enter and cbox.Text ~= "" and applytheme then
+            applytheme("custom", cbox.Text)
+        end
+    end)
+    -- ----------------------------------------------------------- //
+    local function syncset()
+        local ap = main.AbsolutePosition
+        local asz = main.AbsoluteSize
+        local ss = setp.Size
+        setp.Position = UDim2.fromOffset(ap.X + (asz.X / 2), ap.Y + asz.Y + 8)
+        setp.Size = UDim2.fromOffset(asz.X, ss.Y.Offset)
+    end
+    -- ----------------------------------------------------------- //
+    local function closeset()
+        if not setopen then return end
+        setopen = false
+        local ti = TweenInfo.new(0.35, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
+        ts:Create(setp, ti, { GroupTransparency = 1 }):Play()
+        ts:Create(setps, ti, { Transparency = 1 }):Play()
+        task.delay(0.35, function()
+            if not setopen then
+                setp.Visible = false
+            end
+        end)
+    end
+    -- ----------------------------------------------------------- //
+    local function openset()
+        if setopen then return end
+        setopen = true
+        syncset()
+        setp.GroupTransparency = 1
+        setps.Transparency = 1
+        setp.Visible = true
+        local ti = TweenInfo.new(0.35, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
+        ts:Create(setp, ti, { GroupTransparency = 0 }):Play()
+        ts:Create(setps, ti, { Transparency = 0 }):Play()
+    end
+    -- ----------------------------------------------------------- //
+    local function toggleset()
+        if setopen then closeset() else openset() end
+    end
+    -- ----------------------------------------------------------- //
+    main:GetPropertyChangedSignal("Position"):Connect(syncset)
+    main:GetPropertyChangedSignal("Size"):Connect(syncset)
+    main:GetPropertyChangedSignal("AbsolutePosition"):Connect(syncset)
+    main:GetPropertyChangedSignal("AbsoluteSize"):Connect(syncset)
+    -- ----------------------------------------------------------- //
 
+    local setcb = opts.Settings or opts.OnSettings
+    local reqcb = opts.Requests or opts.Suggestions
+    -- ----------------------------------------------------------- //
     local btns = {
+        { n = "req", img = "rbxassetid://76934450256199", x = -148 },
+        { n = "set", img = "rbxassetid://80758916183665", x = -116 },
         { n = "min", img = "rbxassetid://121304296213645", x = -84 },
         { n = "max", img = "rbxassetid://76045941763188", x = -52 },
         { n = "close", img = "rbxassetid://110786993356448", x = -20 },
@@ -181,7 +888,7 @@ function Scarce:CreateWindow(opts)
     local oldsize = main.Size
     local oldpos = main.Position
     local busy = false
-    local ibtns = {}
+    ibtns = {}
     local function minisize() return mini.Size end
     local function minipos()
         local ssz = minisize()
@@ -210,8 +917,12 @@ function Scarce:CreateWindow(opts)
         busy = true
         oldsize = main.Size
         oldpos = main.Position
+        setopen = false
+        setp.Visible = false
+        reqopen = false
+        reqp.Visible = false
         fadeicons(1)
-        local t = ts:Create(main, TweenInfo.new(0.4, Enum.EasingStyle.Quint, Enum.EasingDirection.InOut), { Size = minisize(), Position = minipos() })
+        local t = ts:Create(main, TweenInfo.new(0.5, Enum.EasingStyle.Quint, Enum.EasingDirection.InOut), { Size = minisize(), Position = minipos() })
         t:Play()
         t.Completed:Once(function() main.Visible = false mini.Visible = true busy = false end)
     end
@@ -251,6 +962,12 @@ function Scarce:CreateWindow(opts)
                 else
                     ts:Create(main, TweenInfo.new(0.22, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { Size = oldsize, Position = oldpos }):Play()
                 end
+            elseif b.n == "set" then
+                toggleset()
+                if setcb then setcb() end
+            elseif b.n == "req" then
+                togglereq()
+                if reqcb then reqcb() end
             end
         end)
     end
@@ -350,21 +1067,204 @@ function Scarce:CreateWindow(opts)
         if tipcon then tipcon:Disconnect() tipcon = nil end
     end)
     -- ----------------------------------------------------------- //
+    local nholder = Instance.new("Frame")
+    nholder.Name = "nholder"
+    nholder.AnchorPoint = Vector2.new(1, 0)
+    nholder.Position = UDim2.new(1, -20, 0, 20)
+    nholder.Size = UDim2.fromOffset(340, 500)
+    nholder.BackgroundTransparency = 1
+    nholder.ZIndex = 50
+    nholder.Parent = sg
+    -- ----------------------------------------------------------- //
+    local nlist = Instance.new("UIListLayout")
+    nlist.SortOrder = Enum.SortOrder.LayoutOrder
+    nlist.VerticalAlignment = Enum.VerticalAlignment.Top
+    nlist.Padding = UDim.new(0, 10)
+    nlist.Parent = nholder
+    -- ----------------------------------------------------------- //
     local pages = {}
     local tabbtns = {}
     local first = true
+    local taborder = 1
 
     local function showpage(name)
         for k, p in pairs(pages) do
             p.Visible = k == name
         end
         for k, b in pairs(tabbtns) do
-            local col = k == name and Color3.fromRGB(38, 38, 38) or Color3.fromRGB(30, 30, 30)
-            ts:Create(b, TweenInfo.new(0.18, Enum.EasingStyle.Sine, Enum.EasingDirection.Out), { BackgroundColor3 = col }):Play()
+            local col = k == name and Color3.fromRGB(34, 34, 34) or Color3.fromRGB(26, 26, 26)
+            ts:Create(b, TweenInfo.new(0.22, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { BackgroundColor3 = col }):Play()
         end
     end
 
-    local win = {}
+    win = {}
+
+    function win:SetSettings(fn)
+        setcb = fn
+    end
+
+    function win:SetRequests(fn)
+        reqcb = fn
+    end
+
+    function win:Settings()
+        return setin
+    end
+
+    function win:ToggleSettings()
+        toggleset()
+    end
+    -- ----------------------------------------------------------- //
+    function win:SetBackground(img)
+        applytheme("custom", img)
+    end
+    -- ----------------------------------------------------------- //
+    function win:SendNotification(opts)
+        return win:Notify(opts)
+    end
+
+    function win:Notify(opts)
+        opts = opts or {}
+        local title = opts.Title or "Scarce"
+        local text = opts.Text or ""
+        local dur = opts.Duration or 3
+        local f = Instance.new("Frame")
+        f.Size = UDim2.new(1, 0, 0, 96)
+        f.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+        f.BorderSizePixel = 0
+        f.BackgroundTransparency = 1
+        f.ClipsDescendants = true
+        f.ZIndex = 51
+        f.Parent = nholder
+        -- ----------------------------------------------------------- //
+        local c = Instance.new("UICorner")
+        c.CornerRadius = UDim.new(0, 8)
+        c.Parent = f
+        -- ----------------------------------------------------------- //
+        local g = Instance.new("UIGradient")
+        g.Color = ColorSequence.new({
+            ColorSequenceKeypoint.new(0, Color3.fromRGB(14, 14, 14)),
+            ColorSequenceKeypoint.new(0.35, Color3.fromRGB(48, 48, 48)),
+            ColorSequenceKeypoint.new(0.5, Color3.fromRGB(58, 58, 58)),
+            ColorSequenceKeypoint.new(0.65, Color3.fromRGB(48, 48, 48)),
+            ColorSequenceKeypoint.new(1, Color3.fromRGB(14, 14, 14)),
+        })
+        g.Rotation = 25
+        g.Offset = Vector2.new(-1, 0)
+        g.Parent = f
+        -- ----------------------------------------------------------- //
+        local st = Instance.new("UIStroke")
+        st.Color = Color3.fromRGB(60, 60, 60)
+        st.Thickness = 1
+        st.Transparency = 1
+        st.Parent = f
+        -- ----------------------------------------------------------- //
+        local icon = Instance.new("ImageLabel")
+        icon.Name = "icon"
+        icon.Position = UDim2.fromOffset(14, 30)
+        icon.Size = UDim2.fromOffset(20, 20)
+        icon.BackgroundTransparency = 1
+        icon.Image = "rbxassetid://94612128913941"
+        icon.ImageColor3 = Color3.fromRGB(230, 230, 230)
+        icon.ScaleType = Enum.ScaleType.Fit
+        icon.ImageTransparency = 1
+        icon.ZIndex = 52
+        icon.Parent = f
+        -- ----------------------------------------------------------- //
+        local tl = Instance.new("TextLabel")
+        tl.BackgroundTransparency = 1
+        tl.Position = UDim2.fromOffset(46, 22)
+        tl.Size = UDim2.new(1, -60, 0, 22)
+        tl.Text = title
+        tl.TextColor3 = Color3.fromRGB(240, 240, 240)
+        tl.TextSize = 15
+        tl.Font = Enum.Font.GothamBold
+        tl.TextXAlignment = Enum.TextXAlignment.Left
+        tl.TextTransparency = 1
+        tl.ZIndex = 52
+        tl.Parent = f
+        -- ----------------------------------------------------------- //
+        local dl = Instance.new("TextLabel")
+        dl.BackgroundTransparency = 1
+        dl.Position = UDim2.fromOffset(46, 48)
+        dl.Size = UDim2.new(1, -60, 0, 24)
+        dl.Text = text
+        dl.TextColor3 = Color3.fromRGB(180, 180, 180)
+        dl.TextSize = 13
+        dl.Font = Enum.Font.Gotham
+        dl.TextXAlignment = Enum.TextXAlignment.Left
+        dl.TextYAlignment = Enum.TextYAlignment.Top
+        dl.TextWrapped = true
+        dl.TextTransparency = 1
+        dl.ZIndex = 52
+        dl.Parent = f
+        -- ----------------------------------------------------------- //
+        local barbg = Instance.new("Frame")
+        barbg.Name = "barbg"
+        barbg.AnchorPoint = Vector2.new(0, 1)
+        barbg.Position = UDim2.new(0, 14, 1, -12)
+        barbg.Size = UDim2.new(1, -28, 0, 3)
+        barbg.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+        barbg.BorderSizePixel = 0
+        barbg.BackgroundTransparency = 1
+        barbg.ZIndex = 52
+        barbg.Parent = f
+        -- ----------------------------------------------------------- //
+        local barbgc = Instance.new("UICorner")
+        barbgc.CornerRadius = UDim.new(1, 0)
+        barbgc.Parent = barbg
+        -- ----------------------------------------------------------- //
+        local bar = Instance.new("Frame")
+        bar.Name = "bar"
+        bar.Size = UDim2.new(1, 0, 1, 0)
+        bar.BackgroundColor3 = Color3.fromRGB(200, 200, 200)
+        bar.BorderSizePixel = 0
+        bar.BackgroundTransparency = 1
+        bar.ZIndex = 53
+        bar.Parent = barbg
+        -- ----------------------------------------------------------- //
+        local barc = Instance.new("UICorner")
+        barc.CornerRadius = UDim.new(1, 0)
+        barc.Parent = bar
+        -- ----------------------------------------------------------- //
+        task.spawn(function()
+            while f.Parent do
+                g.Offset = Vector2.new(-1, 0)
+                local tw = ts:Create(g, TweenInfo.new(3, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut), {
+                    Offset = Vector2.new(1, 0),
+                })
+                tw:Play()
+                tw.Completed:Wait()
+            end
+        end)
+        -- ----------------------------------------------------------- //
+        f.Position = UDim2.new(1, 40, 0, 0)
+        ts:Create(f, TweenInfo.new(0.45, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { BackgroundTransparency = 0 }):Play()
+        ts:Create(st, TweenInfo.new(0.45, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { Transparency = 0 }):Play()
+        ts:Create(icon, TweenInfo.new(0.45, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { ImageTransparency = 0 }):Play()
+        ts:Create(tl, TweenInfo.new(0.45, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { TextTransparency = 0 }):Play()
+        ts:Create(dl, TweenInfo.new(0.45, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { TextTransparency = 0 }):Play()
+        ts:Create(barbg, TweenInfo.new(0.45, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { BackgroundTransparency = 0 }):Play()
+        ts:Create(bar, TweenInfo.new(0.45, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { BackgroundTransparency = 0 }):Play()
+        ts:Create(f, TweenInfo.new(0.45, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { Position = UDim2.new(0, 0, 0, 0) }):Play()
+        ts:Create(bar, TweenInfo.new(dur, Enum.EasingStyle.Linear, Enum.EasingDirection.Out), { Size = UDim2.new(0, 0, 1, 0) }):Play()
+        -- ----------------------------------------------------------- //
+        task.delay(dur, function()
+            if not f.Parent then return end
+            local out = TweenInfo.new(0.5, Enum.EasingStyle.Quint, Enum.EasingDirection.InOut)
+            local t2 = ts:Create(f, out, { Position = UDim2.new(1, 40, 0, 0) })
+            ts:Create(f, out, { BackgroundTransparency = 1 }):Play()
+            ts:Create(st, out, { Transparency = 1 }):Play()
+            ts:Create(icon, out, { ImageTransparency = 1 }):Play()
+            ts:Create(tl, out, { TextTransparency = 1 }):Play()
+            ts:Create(dl, out, { TextTransparency = 1 }):Play()
+            ts:Create(barbg, out, { BackgroundTransparency = 1 }):Play()
+            ts:Create(bar, out, { BackgroundTransparency = 1 }):Play()
+            t2:Play()
+            t2.Completed:Wait()
+            if f.Parent then f:Destroy() end
+        end)
+    end
 
     function win:CreateTab(topts)
         topts = topts or {}
@@ -391,8 +1291,10 @@ function Scarce:CreateWindow(opts)
 
         local b = Instance.new("TextButton")
         b.Name = tname
+        b.LayoutOrder = taborder
         b.Size = UDim2.new(1, 0, 0, 46)
-        b.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+        taborder = taborder + 1
+        b.BackgroundColor3 = Color3.fromRGB(26, 26, 26)
         b.BorderSizePixel = 0
         b.Text = tname
         b.TextColor3 = Color3.fromRGB(235, 235, 235)
@@ -405,6 +1307,11 @@ function Scarce:CreateWindow(opts)
         local bc = Instance.new("UICorner")
         bc.CornerRadius = UDim.new(0, 6)
         bc.Parent = b
+        local bst = Instance.new("UIStroke")
+        bst.Color = Color3.fromRGB(60, 60, 60)
+        bst.Thickness = 1
+        bst.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+        bst.Parent = b
         local bp = Instance.new("UIPadding")
         bp.PaddingLeft = UDim.new(0, 12)
         bp.PaddingRight = UDim.new(0, 12)
@@ -426,12 +1333,12 @@ function Scarce:CreateWindow(opts)
         end)
         b.MouseEnter:Connect(function()
             if not p.Visible then
-                ts:Create(b, TweenInfo.new(0.18, Enum.EasingStyle.Sine, Enum.EasingDirection.Out), { BackgroundColor3 = Color3.fromRGB(36, 36, 36) }):Play()
+                ts:Create(b, TweenInfo.new(0.22, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { BackgroundColor3 = Color3.fromRGB(42, 42, 42) }):Play()
             end
         end)
         b.MouseLeave:Connect(function()
-            local col = p.Visible and Color3.fromRGB(38, 38, 38) or Color3.fromRGB(30, 30, 30)
-            ts:Create(b, TweenInfo.new(0.18, Enum.EasingStyle.Sine, Enum.EasingDirection.Out), { BackgroundColor3 = col }):Play()
+            local col = p.Visible and Color3.fromRGB(34, 34, 34) or Color3.fromRGB(26, 26, 26)
+            ts:Create(b, TweenInfo.new(0.22, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { BackgroundColor3 = col }):Play()
         end)
         tabbtns[tname] = b
         if first then
@@ -445,7 +1352,7 @@ function Scarce:CreateWindow(opts)
             bopts = bopts or {}
             local bt = Instance.new("TextButton")
             bt.Size = UDim2.new(1, 0, 0, 44)
-            bt.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+            bt.BackgroundColor3 = Color3.fromRGB(26, 26, 26)
             bt.BorderSizePixel = 0
             bt.Text = bopts.Name or "Button"
             bt.TextColor3 = Color3.fromRGB(235, 235, 235)
@@ -457,15 +1364,15 @@ function Scarce:CreateWindow(opts)
             local btc = Instance.new("UICorner")
             btc.CornerRadius = UDim.new(0, 6)
             btc.Parent = bt
-            local desc = bopts.Description or bopts.ButtonDescription
+            local desc = bopts.Description or bopts.ButtonDescription or bopts.buttonDescription
             bt.MouseEnter:Connect(function()
-                ts:Create(bt, TweenInfo.new(0.16, Enum.EasingStyle.Sine, Enum.EasingDirection.Out), { BackgroundColor3 = Color3.fromRGB(36, 36, 36) }):Play()
+                ts:Create(bt, TweenInfo.new(0.22, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { BackgroundColor3 = Color3.fromRGB(42, 42, 42) }):Play()
                 if desc and desc ~= "" then
                     showtip(desc)
                 end
             end)
             bt.MouseLeave:Connect(function()
-                ts:Create(bt, TweenInfo.new(0.16, Enum.EasingStyle.Sine, Enum.EasingDirection.Out), { BackgroundColor3 = Color3.fromRGB(30, 30, 30) }):Play()
+                ts:Create(bt, TweenInfo.new(0.22, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { BackgroundColor3 = Color3.fromRGB(26, 26, 26) }):Play()
                 hidetip()
             end)
             bt.MouseButton1Click:Connect(function()
@@ -684,10 +1591,15 @@ function Scarce:CreateWindow(opts)
             return api
         end
 
+        tab.makebutton = tab.Button
+        tab.createtoggle = tab.Toggle
+        tab.makeslider = tab.Slider
+        -- ----------------------------------------------------------- //
         return tab
     end
 
-
+    win.maketab = win.CreateTab
+    -- ----------------------------------------------------------- //
     return win
 end
 -- ----------------------------------------------------------- //

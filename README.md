@@ -1,11 +1,11 @@
-# Hello User, Thanks for using Scarce!
-this is a free UI library that you can use, you could make tabs, create buttons, create sliders and some other stuff.
+# Hello, thanks for using Scarce!
+Scarce is a free UI library for Roblox. You can create tabs, buttons, toggles, sliders, notifications, and more.
 
 ![Scarce Preview](preview.png.png)
 
-# How to make your first tab and buttons ETC
+# How to make your first tab and buttons
 
-So to start off, you gotta load the library and create the window.
+To start, load the library and create the window.
 
 ```lua
 local Scarce = loadstring(game:HttpGet("https://raw.githubusercontent.com/holymolyaaa/Scarce-UI-lib/refs/heads/main/Scarce.lua"))()
@@ -15,7 +15,7 @@ local win = Scarce:CreateWindow({
 })
 ```
 
-This will create and load the UI, `Name` is just the name for your window.
+This will create and load the UI. `Name` is the name for your window.
 
 Now to create your first tab, you will do
 
@@ -25,8 +25,8 @@ local tab = win:CreateTab({
 })
 ```
 
-`Name` is just what you want to call the tab (obviously), this would create the tab.
-but if it seems too basic you could add an icon!
+`Name` is what you want to call the tab. This will create the tab.
+If you want to make it look better, you can add an icon.
 
 ```lua
 local tab = win:CreateTab({
@@ -35,7 +35,7 @@ local tab = win:CreateTab({
 })
 ```
 
-`Icon` is optional, if you want an icon you will have to go https://create.roblox.com/ look on store and find 2D assets, this is the right way to correctly load the Icon!
+`Icon` is optional. If you want an icon, go to https://create.roblox.com/, look in the store, and find 2D assets. That is the right way to load the icon.
 
 Now to create a button, you will do
 
@@ -49,7 +49,7 @@ tab:Button({
 })
 ```
 
-`Name` is the button text, `Description` is optional and it will show a little popup by your mouse when you hover on the button so you can tell the user what it does, and `Callback` is what runs when you click it.
+`Name` is the button text. `Description` is optional and it will show a small popup by your mouse when you hover over the button so you can tell the user what it does. `Callback` is what runs when you click it.
 
 Now to create a toggle, you will do
 
@@ -63,9 +63,9 @@ local tog = tab:Toggle({
 })
 ```
 
-`Name` is the toggle name, `Default` is optional and its just if you want it on or off when it loads, and `Callback` gives you `v` which is true or false depending if its on or off.
+`Name` is the toggle name. `Default` is optional and sets whether it starts on or off. `Callback` gives you `v`, which is true or false depending on if it is on or off.
 
-if you wanna change it or check it later you can do
+If you want to change it or check it later, you can do
 
 ```lua
 tog:Set(true)
@@ -86,9 +86,9 @@ local sld = tab:Slider({
 })
 ```
 
-`Name` is the slider name, `Min` is the lowest number it can go, `Max` is the highest number it can go, `Default` is optional and its where the slider starts at, and `Callback` gives you `v` which is the number its on.
+`Name` is the slider name. `Min` is the lowest number it can go. `Max` is the highest number it can go. `Default` is optional and sets where the slider starts. `Callback` gives you `v`, which is the current number.
 
-if you wanna change it or check it later you can do
+If you want to change it or check it later, you can do
 
 ```lua
 sld:Set(50)
@@ -107,11 +107,11 @@ win:SendNotification({
 })
 ```
 
-`Title` is the top text, `Text` is the message, and `Duration` is how long it stays on screen.
+`Title` is the top text. `Text` is the message. `Duration` is how long it stays on screen.
 
 # Themes
 
-There are built-in themes in the settings panel: `Default`, `Space`, `Ino`, and `Custom`.
+There are built in themes in the settings panel: `Default`, `Space`, `Ino`, and `Custom`.
 
 If you want to set a background image from code, you can do
 
@@ -121,9 +121,13 @@ win:SetBackground("rbxassetid://0")
 
 You can also pass an image path or URL.
 
+# Suggestions
+
+The UI includes a suggestions button next to the settings icon. You can open it to write feedback or suggestions and send them directly from the UI.
+
 # Full example
 
-so if you put it all together it would look something like this
+If you put it all together, it would look something like this
 
 ```lua
 local Scarce = loadstring(game:HttpGet("https://raw.githubusercontent.com/holymolyaaa/Scarce-UI-lib/refs/heads/main/Scarce.lua"))()

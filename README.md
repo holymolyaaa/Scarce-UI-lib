@@ -1,4 +1,4 @@
-![Scarce Preview](path/to/preview.png.png)
+![Scarce Preview](preview.png.png)
 # Hello User, Thanks for using Scarce!
 this is a free UI library that you can use, you could make tabs, create buttons, create sliders and some other stuff.
 

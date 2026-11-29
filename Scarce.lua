@@ -10,9 +10,20 @@ local rs = game:GetService("RunService")
 local lp = game:GetService("Players").LocalPlayer
 -- ----------------------------------------------------------- //
 local function geticon()
-    local ok, res = pcall(getcustomasset, "ScarceIcon.png")
-    if ok and type(res) == "string" and res ~= "" then
-        return res
+    local name = "ScarceIcon.png"
+    local url = "https://raw.githubusercontent.com/holymolyaaa/Scarce-UI-lib/refs/heads/main/ScarceIcon.png"
+    if not isfile(name) then
+        local req = request or http_request or (syn and syn.request)
+        if req then
+            local ok, res = pcall(req, { Url = url, Method = "GET" })
+            if ok and res and res.Body then
+                pcall(writefile, name, res.Body)
+            end
+        end
+    end
+    local ok, asset = pcall(getcustomasset, name)
+    if ok and type(asset) == "string" and asset ~= "" then
+        return asset
     end
     return nil
 end

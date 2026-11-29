@@ -1,5 +1,3 @@
-<img width="717" height="485" alt="image" src="https://github.com/user-attachments/assets/19b1b58f-fcda-48f2-89ed-22f2d640e857" />
-
 # Hello User, Thanks for using Scarce!
 this is a free UI library that you can use, you could make tabs, create buttons, create sliders and some other stuff.
 
@@ -8,7 +6,7 @@ this is a free UI library that you can use, you could make tabs, create buttons,
 So to start off, you gotta load the library and create the window.
 
 ```lua
-local Scarce = loadstring(game:HttpGet("https://raw.githubusercontent.com/holymolyaaa/Scarce-UI-lib/refs/heads/main/Scarce.lua"))()
+local Scarce = loadstring(game:HttpGet("https://raw.githubusercontent.com/holymolyaaa/Scarce-UI-lib/refs/heads/main/scarce.lua"))()
 
 local win = Scarce:CreateWindow({
     Name = "Scarce",
@@ -95,12 +93,38 @@ sld:Set(50)
 print(sld:Get())
 ```
 
+# Notifications
+
+If you want to send a notification, you can do
+
+```lua
+win:SendNotification({
+    Title = "Scarce",
+    Text = "Something happened",
+    Duration = 3,
+})
+```
+
+`Title` is the top text, `Text` is the message, and `Duration` is how long it stays on screen.
+
+# Themes
+
+There are built-in themes in the settings panel: `Default`, `Space`, `Ino`, and `Custom`.
+
+If you want to set a background image from code, you can do
+
+```lua
+win:SetBackground("rbxassetid://0")
+```
+
+You can also pass an image path or URL.
+
 # Full example
 
 so if you put it all together it would look something like this
 
 ```lua
-local Scarce = loadstring(game:HttpGet("https://raw.githubusercontent.com/holymolyaaa/Scarce-UI-lib/refs/heads/main/Scarce.lua"))()
+local Scarce = loadstring(game:HttpGet("https://raw.githubusercontent.com/holymolyaaa/Scarce-UI-lib/refs/heads/main/scarce.lua"))()
 
 local win = Scarce:CreateWindow({
     Name = "Scarce",
@@ -115,7 +139,11 @@ tab:Button({
     Name = "Click Me",
     Description = "prints a message to console",
     Callback = function()
-        print("clicked")
+        win:SendNotification({
+            Title = "Scarce",
+            Text = "clicked",
+            Duration = 3,
+        })
     end,
 })
 

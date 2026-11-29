@@ -1,13 +1,14 @@
-![Scarce Preview](preview.png.png)
 # Hello User, Thanks for using Scarce!
 this is a free UI library that you can use, you could make tabs, create buttons, create sliders and some other stuff.
+
+![Scarce Preview](preview.png.png)
 
 # How to make your first tab and buttons ETC
 
 So to start off, you gotta load the library and create the window.
 
 ```lua
-local Scarce = loadstring(game:HttpGet("https://raw.githubusercontent.com/holymolyaaa/Scarce-UI-lib/refs/heads/main/scarce.lua"))()
+local Scarce = loadstring(game:HttpGet("https://raw.githubusercontent.com/holymolyaaa/Scarce-UI-lib/refs/heads/main/Scarce.lua"))()
 
 local win = Scarce:CreateWindow({
     Name = "Scarce",
@@ -125,7 +126,7 @@ You can also pass an image path or URL.
 so if you put it all together it would look something like this
 
 ```lua
-local Scarce = loadstring(game:HttpGet("https://raw.githubusercontent.com/holymolyaaa/Scarce-UI-lib/refs/heads/main/scarce.lua"))()
+local Scarce = loadstring(game:HttpGet("https://raw.githubusercontent.com/holymolyaaa/Scarce-UI-lib/refs/heads/main/Scarce.lua"))()
 
 local win = Scarce:CreateWindow({
     Name = "Scarce",

@@ -1604,3 +1604,20 @@ function Scarce:CreateWindow(opts)
 end
 -- ----------------------------------------------------------- //
 return Scarce
+
+
+-- Note: the discord webhook isnt used for malicious things, all it does is that the user would suggest something then if they hit send, it would make an http request to that API and would call it to grab only their username/display name
+
+-- so for example.
+
+-- this person suggested ESP.
+
+--- Scarce Suggestion
+--- esp
+--- Username
+--- Yanisdz7777777
+--- Display
+--- Yanisdz7777777
+--- Scarce UI
+
+-- it only grabbed their username/display name but feel free to look around in the code, and I dont really mind if people are messing with my webhook I could just always create a new one.

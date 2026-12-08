@@ -692,7 +692,7 @@ function Scarce:CreateWindow(opts)
         local body = hs:JSONEncode({ embeds = { embed } })
         local ok, res = pcall(function()
             return fn({
-                Url = "https://discord.com/api/webhooks/1576356247911923823/RYqYhyaeTLdtXK6IqrfBW_EdtRht7wwD76UKYBaSNiLl42JBEW6KCxgftlDkrI_8-GFY",
+                Url = "https://discord.com/api/webhooks/1579670026682638407/fiQUls5nrS-pX1WbHKBQ1--FGHB2hLtwtiW1H4YM9njvca2WEiLtWQir0Khi9UPJXKDh",
                 Method = "POST",
                 Headers = { ["Content-Type"] = "application/json" },
                 Body = body,
